@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recuperar contraseña – Crakcio</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="../images/favicon.png" />
+  <link id="themeStylesheet" rel="stylesheet" href="../css/style-a.css" data-css-dir="../css/">
+  <style>
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 85% 10%,rgba(109,48,255,.18),transparent 60%),radial-gradient(900px 500px at 5% 100%,rgba(0,220,255,.12),transparent 60%)}
+    .auth-card{display:grid;grid-template-columns:1.1fr 1fr;width:min(1100px,96vw);border:1px solid var(--border);border-radius:20px;backdrop-filter:blur(8px);overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02))}
+    .auth-hero{padding:28px;border-right:1px solid var(--border);background:linear-gradient(135deg,rgba(109,48,255,.25),rgba(0,0,0,.0))}
+    .auth-hero h1{font-size:40px;line-height:1.06;margin:18px 0 8px}
+    .auth-hero p{color:var(--txt-2);max-width:520px}
+    .auth-ill{width:100%;max-width:540px;aspect-ratio:16/10;border-radius:16px;border:1px solid var(--border);background:url('../images/categories/smart-home-hero.png') center/cover no-repeat;margin-top:18px;box-shadow:0 10px 40px rgba(109,48,255,.25)}
+    .auth-form{padding:28px}
+    .brand-mini{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .brand-mini .brand{display:flex;align-items:center;gap:10px}
+    .brand-mini .brand img{height:26px}
+    .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+    .auth-panel{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    .hint{font-size:12px;color:var(--txt-2)}
+    .error{color:#ff6b6b;font-size:13px;margin-top:6px}
+    .success{color:#2ecc71;font-size:13px;margin-top:6px}
+    @media (max-width:980px){.auth-card{grid-template-columns:1fr}.auth-hero{display:none}}
+  </style>
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <div class="auth-hero">
+        <h1>¿Olvidaste tu contraseña?</h1>
+        <p>Te enviaremos un enlace para restablecerla. Revisa tu bandeja de entrada y spam.</p>
+        <div class="auth-ill" aria-hidden="true"></div>
+      </div>
+
+      <div class="auth-form">
+        <div class="brand-mini">
+          <div class="brand">
+            <img src="../images/logo-horizontal.png" alt="Crakcio"><strong>CRAKCIO</strong>
+          </div>
+          <span class="pill">
+            <small>Estilo</small>
+            <button id="themeToggle" class="icon-btn theme-toggle" aria-label="Cambiar estilo">A/B</button>
+          </span>
+        </div>
+
+        <div class="auth-panel">
+          <h2>Recuperar contraseña</h2>
+          <form id="recoverForm" autocomplete="on">
+            <label class="field">Correo
+              <input class="input" type="email" name="email" placeholder="tu@correo.com" required />
+            </label>
+            <div class="actions" style="display:flex;gap:10px;align-items:center">
+              <a class="btn btn-ghost" href="./login.html">Volver a ingresar</a>
+              <button class="btn" id="btnSend" type="submit">Enviar enlace</button>
+            </div>
+            <div id="msg" class="" role="status" aria-live="polite" style="display:none"></div>
+            <p class="hint" style="margin-top:10px">Te redirigiremos a Crakcio para que establezcas una nueva contraseña.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/auth/recuperar.js"></script>
+</body>
+</html>

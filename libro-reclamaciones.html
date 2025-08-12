@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Libro de Reclamaciones – Crakcio Store</title>
+  <link rel="icon" href="images/favicon.png" />
+  <link id="themeStylesheet" rel="stylesheet" href="css/style-a.css" data-css-dir="css/" />
+  <meta name="description" content="Libro de Reclamaciones virtual de Crakcio Store." />
+  <link rel="canonical" href="https://www.crakcio.com/libro-reclamaciones.html" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><img class="logo" src="images/logo-horizontal.png" alt="Crakcio" /><span>CRAKCIO</span></div>
+      <nav class="menu"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a aria-current="page" href="#">Libro de Reclamaciones</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:24px 0 40px">
+    <section class="panel" style="max-width:760px">
+      <h1 class="sec-title">Libro de Reclamaciones</h1>
+      <p style="color:var(--txt-2)">Completa el formulario. Te responderemos dentro de 30 días calendario.</p>
+      <form id="formReclamo" autocomplete="on">
+        <div class="row gap">
+          <label style="flex:1">Nombre completo<input class="input" name="nombre" required /></label>
+          <label style="flex:1">Correo electrónico<input class="input" type="email" name="email" required /></label>
+        </div>
+        <label>Teléfono<input class="input" name="telefono" /></label>
+        <label>Tipo de registro
+          <select class="input" name="tipo" required>
+            <option value="">Seleccione</option>
+            <option value="reclamo">Reclamo</option>
+            <option value="queja">Queja</option>
+          </select>
+        </label>
+        <label>Detalle<textarea class="input" name="detalle" rows="6" required placeholder="Describe claramente tu reclamo o queja"></textarea></label>
+        <div class="row" style="justify-content:flex-end;gap:10px">
+          <button type="reset" class="btn btn-ghost">Limpiar</button>
+          <button type="submit" class="btn">Enviar</button>
+        </div>
+      </form>
+      <p id="confirmMsg" style="margin-top:10px;color:var(--txt-2)"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Crakcio Store. Todos los derechos reservados.</div>
+  </footer>
+
+  <script type="module" src="js/legal/reclamos.js"></script>
+</body>
+</html>

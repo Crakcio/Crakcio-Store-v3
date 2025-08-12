@@ -1,0 +1,104 @@
+<!-- =========================
+FILE: perfil.html
+========================= -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfil | Crakcio Store v3</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="images/favicon.png" />
+  <link id="themeStylesheet" rel="stylesheet" href="css/style-a.css" data-css-dir="css/" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <img class="logo" src="images/logo-horizontal.png" alt="Crakcio" />
+        <span>CRAKCIO</span>
+        <span class="pill" title="Cambia entre Estilo A y B">
+          <small>Estilo</small>
+          <button id="themeToggle" class="icon-btn theme-toggle" aria-label="Cambiar estilo">A/B</button>
+        </span>
+      </div>
+      <nav class="menu" aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="#" aria-current="page">Perfil</a>
+      </nav>
+      <div class="icons">
+  <div class="profile-menu">
+    <button class="icon-btn" id="btnPerfil" aria-haspopup="menu" aria-expanded="false" title="Perfil">👤</button>
+    <div id="perfilDropdown" class="dropdown hidden" role="menu" aria-label="Menú de perfil"></div>
+  </div>
+  <button class="icon-btn" id="btnCarrito" aria-label="Carrito" title="Carrito">🛒</button>
+</div>
+
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:24px 0 40px">
+    <section class="panel" style="margin-bottom:16px">
+      <h1 class="sec-title" style="margin:0 0 10px">Tu perfil</h1>
+      <p style="color:var(--txt-2);margin:0">Completa tus datos para comprar más rápido.</p>
+    </section>
+
+    <section class="panel" style="max-width:720px">
+      <form id="formPerfil" autocomplete="off">
+        <div class="row gap">
+          <label style="flex:1">Nombre
+            <input class="input" name="nombre" required placeholder="Tu nombre" />
+          </label>
+          <label style="flex:1">Teléfono
+            <input class="input" name="telefono" required placeholder="9xxxxxxxx" />
+          </label>
+        </div>
+        <label>Dirección
+          <input class="input" name="direccion" required placeholder="Calle 123, Ciudad" />
+        </label>
+        <div class="row gap" style="justify-content:flex-end">
+          <button type="button" id="btnLogout" class="btn btn-ghost">Cerrar sesión</button>
+          <button type="submit" class="btn">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Carrito reutilizado -->
+  <div id="cart-overlay" class="cart-overlay hidden" aria-hidden="true"></div>
+  <aside id="cart-panel" class="cart-panel hidden" aria-labelledby="cart-title" role="dialog">
+    <div class="cart-sheet">
+      <header class="cart-header">
+        <h2 id="cart-title">Tu carrito</h2>
+        <button id="cartClose" class="icon-btn" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="cart-items" class="cart-items"></div>
+      <footer class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">S/ 0</strong></div>
+        <div class="cart-actions">
+          <button id="cartClear" class="btn btn-ghost">Vaciar</button>
+          <button id="cartCheckout" class="btn">Comprar</button>
+        </div>
+      </footer>
+    </div>
+  </aside>
+
+ <footer>
+  <div class="footer-links">
+    <a href="terminos.html">Términos y Condiciones</a>
+    <a href="politicas.html">Política de Cambios y Devoluciones</a>
+    <a href="libro-reclamaciones.html">Libro de Reclamaciones</a>
+  </div>
+  <p>© 2025 Crakcio Store – Todos los derechos reservados</p>
+</footer>
+
+
+<script type="module">
+  import { registerSW } from "/js/pwa.js";
+  registerSW();
+</script>
+ <script type="module" src="js/guards/require-auth.js"></script>
+  <script type="module" src="js/perfil.js"></script>
+</body>
+</html>

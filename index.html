@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crakcio Store v3 – Estilo A/B</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="images/favicon.png" />
+  <link id="themeStylesheet" rel="stylesheet" href="css/style-a.css" data-css-dir="css/">
+ <link rel="stylesheet" href="/css/toast.css">
+
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#6d30ff" />
+<link rel="canonical" href="https://www.crakcio.com/" />
+<meta name="description" content="Crakcio Store: zona gamer y smart tech. Envíos rápidos en Perú. Compra segura con Yape y Plin.">
+
+<meta property="og:title" content="Crakcio Store – Zona Gamer & Smart Tech" />
+<meta property="og:description" content="Mandos, teclados, smart home y más. Envíos rápidos en Perú." />
+<meta property="og:image" content="https://www.crakcio.com/images/og/og-home.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.crakcio.com/" />
+<meta name="twitter:card" content="summary_large_image" />
+
+</head>
+<body>
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <img class="logo" src="images/logo-horizontal.png" alt="Crakcio" />
+        <span>CRAKCIO</span>
+        <span class="pill" title="Cambia entre Estilo A y B">
+          <small>Estilo</small>
+          <button id="themeToggle" class="icon-btn theme-toggle" aria-label="Cambiar estilo">A/B</button>
+        </span>
+      </div>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      
+        <div class="icons">
+    <div class="profile-menu">
+        <button class="icon-btn" id="btnPerfil" aria-haspopup="menu" aria-expanded="false" title="Perfil">👤</button>
+        <div id="perfilDropdown" class="dropdown hidden" role="menu" aria-label="Menú de perfil"></div>
+        </div>
+        <button class="icon-btn" id="btnCarrito" aria-label="Carrito" title="Carrito">🛒</button>
+    </div>
+
+    </div>
+  </header>
+
+  <main id="inicio" class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="Bienvenida a Crakcio Store">
+      <div class="glow-box">
+        <h1>Bienvenido a <br/>Crakcio Store</h1>
+      </div>
+    </section>
+
+<!-- Atajos a categorías -->
+<section class="wrap" style="margin:18px 0 6px">
+  <h2 class="sec-title" style="margin:0 0 12px">Explora por categoría</h2>
+  <div class="cats-grid">
+    <a class="cat-card gamer" href="categorias/gamer.html" aria-label="Gamer">
+      <div class="cat-thumb" style="background-image:url('images/categories/gamer-hero.png')"></div>
+      <div class="cat-info"><strong>Gamer</strong><span>Mandos, teclados, audífonos…</span></div>
+    </a>
+    <a class="cat-card smart" href="categorias/smart-home.html" aria-label="Smart Home">
+      <div class="cat-thumb" style="background-image:url('images/categories/smart-home-hero.png')"></div>
+      <div class="cat-info"><strong>Smart Home</strong><span>Iluminación, cámaras, enchufes…</span></div>
+    </a>
+    <a class="cat-card acc" href="categorias/accesorios.html" aria-label="Accesorios">
+      <div class="cat-thumb" style="background-image:url('images/categories/accessories-hero.png')"></div>
+      <div class="cat-info"><strong>Accesorios</strong><span>Soportes, hubs, cables…</span></div>
+    </a>
+  </div>
+</section>
+
+
+    <!-- MÁS VENDIDOS -->
+    <section aria-labelledby="vendidos-title">
+      <h2 id="vendidos-title" class="sec-title">Más vendidos</h2>
+      <div class="grid" id="grid-mas-vendidos"></div>
+    </section>
+
+    <!-- MÁS RECIENTES -->
+    <section aria-labelledby="recientes-title">
+      <h2 id="recientes-title" class="sec-title">Más recientes</h2>
+      <div class="grid" id="grid-mas-recientes"></div>
+    </section>
+  </main>
+
+  <footer>
+  <div class="footer-links">
+    <a href="terminos.html">Términos y Condiciones</a>
+    <a href="politicas.html">Política de Cambios y Devoluciones</a>
+    <a href="libro-reclamaciones.html">Libro de Reclamaciones</a>
+  </div>
+
+ <div class="social-icons">
+    <a href="https://www.facebook.com/profile.php?id=61578344680156" target="_blank" aria-label="Facebook">
+      <!-- Facebook SVG -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0 0 22 12"></path></svg>
+    </a>
+    <a href="https://wa.me/51999207025" target="_blank" aria-label="WhatsApp">
+      <!-- WhatsApp SVG -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3.5A10.5 10.5 0 0 0 3.5 20l-1.2 4.4 4.5-1.2A10.5 10.5 0 1 0 20 3.5zM12 21.2a9.2 9.2 0 0 1-4.7-1.3l-.3-.2-2.8.8.8-2.7-.2-.3A9.2 9.2 0 1 1 12 21.2zm4.9-6.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1s-.8.9-1 1.1c-.2.2-.4.2-.7.1s-1.4-.5-2.7-1.7-1.7-2.3-1.9-2.7c-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.4.1-.1.2-.2.3-.4.1-.2 0-.4 0-.5s-.7-1.8-1-2.5c-.3-.7-.5-.6-.7-.6h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.1 3.1c.1.2 2 3.1 4.8 4.4 2.9 1.3 2.9.9 3.4.9.5 0 1.7-.7 1.9-1.3.2-.6.2-1.2.1-1.3 0-.1-.3-.2-.6-.3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/crakciostore/" target="_blank" aria-label="Instagram">
+      <!-- Instagram SVG -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.5A5.5 5.5 0 1 0 17.5 13 5.51 5.51 0 0 0 12 7.5zm0 9A3.5 3.5 0 1 1 15.5 13 3.5 3.5 0 0 1 12 16.5zm5.8-10.7a1.3 1.3 0 1 1-1.3-1.3 1.3 1.3 0 0 1 1.3 1.3z"/></svg>
+    </a>
+  </div>
+
+  <p>© 2025 Crakcio Store – Todos los derechos reservados</p>
+</footer>
+
+
+  <!-- Panel lateral del carrito -->
+  <div id="cart-overlay" class="cart-overlay hidden" aria-hidden="true"></div>
+  <aside id="cart-panel" class="cart-panel hidden" aria-labelledby="cart-title" role="dialog">
+    <div class="cart-sheet">
+      <header class="cart-header">
+        <h2 id="cart-title">Tu carrito</h2>
+        <button id="cartClose" class="icon-btn" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="cart-items" class="cart-items"></div>
+      <footer class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">S/ 0</strong></div>
+        <div class="cart-actions">
+          <button id="cartClear" class="btn btn-ghost">Vaciar</button>
+          <button id="cartCheckout" class="btn">Comprar</button>
+        </div>
+      </footer>
+    </div>
+  </aside>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Crakcio Store",
+  "url":"https://www.crakcio.com/",
+  "logo":"https://www.crakcio.com/images/logo-horizontal.png",
+  "sameAs":[
+    "https://www.facebook.com/profile.php?id=61578344680156",
+    "https://www.instagram.com/crakciostore/"
+  ],
+  "contactPoint":[{
+    "@type":"ContactPoint",
+    "contactType":"customer support",
+    "telephone":"+51-999207025",
+    "areaServed":"PE",
+    "availableLanguage":["es"]
+  }]
+}
+</script>
+
+<script type="module">
+  import { registerSW } from "/js/pwa.js";
+  registerSW();
+</script>
+
+  <!-- Núcleo en módulos ES -->
+   <script type="module" src="js/ui/cart-toasts.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

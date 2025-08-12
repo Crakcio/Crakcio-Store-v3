@@ -1,0 +1,118 @@
+<!-- =========================
+FILE: categorias/smart-home.html (idéntico, cambia data-category y labels)
+========================= -->
+<!DOCTYPE html>
+<html lang="es" data-category="smart-home">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Home | Crakcio Store v3</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="../images/favicon.png" />
+  <link id="themeStylesheet" rel="stylesheet" href="../css/style-a.css" data-css-dir="../css/" />
+   <link rel="stylesheet" href="/css/toast.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <img class="logo" src="../images/logo-horizontal.png" alt="Crakcio" />
+        <span>CRAKCIO</span>
+        <span class="pill" title="Cambia entre Estilo A y B">
+          <small>Estilo</small>
+          <button id="themeToggle" class="icon-btn theme-toggle" aria-label="Cambiar estilo">A/B</button>
+        </span>
+      </div>
+      <nav class="menu" aria-label="Secciones">
+        <a href="../index.html">Inicio</a>
+        <a href="../tienda.html">Tienda</a>
+        <a href="#" aria-current="page">Smart Home</a>
+      </nav>
+     <div class="icons">
+  <div class="profile-menu">
+    <button class="icon-btn" id="btnPerfil" aria-haspopup="menu" aria-expanded="false" title="Perfil">👤</button>
+    <div id="perfilDropdown" class="dropdown hidden" role="menu" aria-label="Menú de perfil"></div>
+  </div>
+  <button class="icon-btn" id="btnCarrito" aria-label="Carrito" title="Carrito">🛒</button>
+</div>
+
+    </div>
+  </header>
+
+  <section class="wrap hero" style="padding-top:24px">
+    <div class="glow-box" style="background-image:url('../images/categories/smart-home-hero.png');background-size:cover;background-position:center;border-image:initial">
+      <h1 style="text-shadow:0 2px 18px rgba(0,0,0,.6)">Smart Home</h1>
+    </div>
+  </section>
+
+  <main class="wrap" style="padding:18px 0 40px">
+    <nav class="crumbs"><a href="../index.html">Inicio</a><span>/</span><a href="../tienda.html">Tienda</a><span>/</span><strong>Smart Home</strong></nav>
+    <section class="panel" style="margin-bottom:16px">
+      <div class="row gap" style="flex-wrap:wrap">
+        <input id="q" placeholder="Buscar en Smart Home…" class="input" />
+        <select id="sort" class="input" style="min-width:180px">
+          <option value="created_at.desc">Nuevos primero</option>
+          <option value="precio.asc">Precio: menor a mayor</option>
+          <option value="precio.desc">Precio: mayor a menor</option>
+          <option value="nombre.asc">Nombre A–Z</option>
+        </select>
+        <input id="min" class="input" type="number" min="0" step="1" placeholder="Precio mín (S/)" style="width:160px"/>
+        <input id="max" class="input" type="number" min="0" step="1" placeholder="Precio máx (S/)" style="width:160px"/>
+        <button id="apply" class="btn">Aplicar</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="title-cat">
+      <div class="row" style="margin:6px 0 12px">
+        <h2 id="title-cat" class="sec-title" style="margin:0">Productos Smart Home</h2>
+        <div id="meta" class="pill">0 resultados</div>
+      </div>
+      <div id="cat-grid" class="grid"></div>
+      <div class="row" style="margin:18px 0; gap:10px">
+        <button id="prev" class="btn btn-ghost">← Anterior</button>
+        <div id="pageInfo" class="pill">Página 1</div>
+        <button id="next" class="btn">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carrito -->
+  <div id="cart-overlay" class="cart-overlay hidden" aria-hidden="true"></div>
+  <aside id="cart-panel" class="cart-panel hidden" aria-labelledby="cart-title" role="dialog">
+    <div class="cart-sheet">
+      <header class="cart-header">
+        <h2 id="cart-title">Tu carrito</h2>
+        <button id="cartClose" class="icon-btn" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="cart-items" class="cart-items"></div>
+      <footer class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">S/ 0</strong></div>
+        <div class="cart-actions">
+          <button id="cartClear" class="btn btn-ghost">Vaciar</button>
+          <button id="cartCheckout" class="btn">Comprar</button>
+        </div>
+      </footer>
+    </div>
+  </aside>
+
+  <footer>
+  <div class="footer-links">
+    <a href="terminos.html">Términos y Condiciones</a>
+    <a href="politicas.html">Política de Cambios y Devoluciones</a>
+    <a href="libro-reclamaciones.html">Libro de Reclamaciones</a>
+  </div>
+  <p>© 2025 Crakcio Store – Todos los derechos reservados</p>
+</footer>
+
+<script type="module">
+  import { registerSW } from "/js/pwa.js";
+  registerSW();
+</script>
+<script type="module" src="../js/payments/selector.js"></script>
+<script type="module" src="../js/payments/yape.js"></script>
+<script type="module" src="../js/payments/plin.js"></script>
+<script type="module" src="../js/ui/cart-toasts.js"></script>
+<script type="module" src="../js/categorias/smart-home.js"></script>
+
+</body>
+</html>

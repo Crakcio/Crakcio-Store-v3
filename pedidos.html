@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mis pedidos | Crakcio Store v3</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="images/favicon.png" />
+  <link id="themeStylesheet" rel="stylesheet" href="css/style-a.css" data-css-dir="css/" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <img class="logo" src="images/logo-horizontal.png" alt="Crakcio" />
+        <span>CRAKCIO</span>
+        <span class="pill" title="Cambia entre Estilo A y B">
+          <small>Estilo</small>
+          <button id="themeToggle" class="icon-btn theme-toggle" aria-label="Cambiar estilo">A/B</button>
+        </span>
+      </div>
+      <nav class="menu" aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="#" aria-current="page">Mis pedidos</a>
+      </nav>
+      <div class="icons">
+        <div class="profile-menu">
+          <button class="icon-btn" id="btnPerfil" aria-haspopup="menu" aria-expanded="false" title="Perfil">👤</button>
+          <div id="perfilDropdown" class="dropdown hidden" role="menu" aria-label="Menú de perfil"></div>
+        </div>
+        <button class="icon-btn" id="btnCarrito" aria-label="Carrito" title="Carrito">🛒</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:24px 0 40px">
+    <nav class="crumbs"><a href="index.html">Inicio</a><span>/</span><strong>Mis pedidos</strong></nav>
+
+    <section class="panel" style="margin-bottom:12px">
+      <h1 class="sec-title" style="margin:0 0 8px">Mis pedidos</h1>
+      <p style="color:var(--txt-2);margin:0">Consulta el estado de tus compras y el detalle de cada pedido.</p>
+    </section>
+
+    <section class="panel" id="pedidosWrap">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="row gap">
+          <select id="fEstado" class="input" style="min-width:180px">
+            <option value="">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="pagado">Pagado</option>
+            <option value="enviado">Enviado</option>
+            <option value="entregado">Entregado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div id="pedidosMeta" class="pill">0 pedidos</div>
+      </div>
+
+      <div id="listaPedidos" class="orders"></div>
+
+      <div class="row" style="margin-top:14px;gap:10px">
+        <button id="prev" class="btn btn-ghost">← Anterior</button>
+        <div id="pageInfo" class="pill">Página 1</div>
+        <button id="next" class="btn">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Panel carrito reutilizado -->
+  <div id="cart-overlay" class="cart-overlay hidden" aria-hidden="true"></div>
+  <aside id="cart-panel" class="cart-panel hidden" aria-labelledby="cart-title" role="dialog">
+    <div class="cart-sheet">
+      <header class="cart-header">
+        <h2 id="cart-title">Tu carrito</h2>
+        <button id="cartClose" class="icon-btn" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="cart-items" class="cart-items"></div>
+      <footer class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">S/ 0</strong></div>
+        <div class="cart-actions">
+          <button id="cartClear" class="btn btn-ghost">Vaciar</button>
+          <button id="cartCheckout" class="btn">Comprar</button>
+        </div>
+      </footer>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Crakcio Store. Todos los derechos reservados.</div>
+  </footer>
+
+  <script type="module" src="js/pedidos.js"></script>
+</body>
+</html>

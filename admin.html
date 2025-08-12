@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crakcio Admin Pro v3</title>
+  <meta name="color-scheme" content="dark" />
+  <!-- Tema A/B + estilos admin -->
+  <link id="themeStylesheet" rel="stylesheet" href="css/style-a.css" data-css-dir="css/">
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="icon" href="images/favicon.png" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="wrap admin-bar">
+      <div class="brand">
+        <img class="logo" src="images/logo-horizontal.png" alt="Crakcio" />
+        <strong>ADMIN PRO</strong>
+        <span class="pill">
+          <small>Estilo</small>
+          <button id="themeToggle" class="icon-btn">A/B</button>
+        </span>
+      </div>
+      <div class="admin-actions">
+        <span id="adminUser" class="pill">Cargando…</span>
+        <button id="btnLogout" class="btn btn-ghost">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toasters (notificaciones) -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="wrap admin-main">
+    <nav class="admin-tabs" role="tablist">
+      <button class="tab active" data-tab="productos" role="tab">Productos</button>
+      <button class="tab" data-tab="pedidos" role="tab">Pedidos</button>
+      <button class="tab" data-tab="stats" role="tab">Estadísticas</button>
+      <button class="tab" data-tab="reclamos" role="tab">Reclamos</button>
+    </nav>
+
+    <!-- ============ Productos ============ -->
+    <section id="tab-productos" class="tab-panel active" role="tabpanel">
+      <div class="panel-grid">
+        <aside class="panel">
+          <h3>Nuevo / Editar producto</h3>
+          <form id="formProducto" autocomplete="off">
+            <input type="hidden" name="id" />
+            <label>Nombre<input name="nombre" required /></label>
+            <label>Precio (S/)<input name="precio" type="number" step="0.01" min="0" required /></label>
+            <label>Categoría<input name="categoria" /></label>
+            <label>Stock<input name="stock" type="number" min="0" value="0" /></label>
+            <label class="row">
+              <span>Destacado</span>
+              <input name="destacado" type="checkbox" />
+            </label>
+            <label>Imagen (sube o pega URL)
+              <input name="imagen_url" placeholder="ruta o URL" />
+              <input name="imagen_file" type="file" accept="image/*" />
+            </label>
+            <div class="form-actions">
+              <button class="btn" id="btnGuardarProducto" type="submit">Guardar</button>
+              <button class="btn btn-ghost" id="btnResetProducto" type="button">Limpiar</button>
+            </div>
+          </form>
+        </aside>
+        <section class="panel">
+          <div class="panel-head row">
+            <h3>Listado de productos</h3>
+            <div class="row gap">
+              <input id="prodSearch" placeholder="Buscar…" />
+              <select id="prodCategoria"><option value="">Todas las categorías</option></select>
+              <button id="btnRefrescarProductos" class="btn btn-ghost">Refrescar</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="table" id="tablaProductos">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Imagen</th><th>Nombre</th><th>Precio</th><th>Cat</th><th>Stock</th><th>Dest</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ Pedidos ============ -->
+    <section id="tab-pedidos" class="tab-panel" role="tabpanel">
+      <div class="panel">
+        <div class="panel-head row">
+          <h3>Pedidos</h3>
+          <div class="row gap">
+            <select id="pedEstadoFiltro">
+              <option value="">Todos</option>
+              <option>pendiente</option>
+              <option>pagado</option>
+              <option>enviado</option>
+              <option>entregado</option>
+              <option>cancelado</option>
+            </select>
+            <button id="btnRefrescarPedidos" class="btn btn-ghost">Refrescar</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="table" id="tablaPedidos">
+            <thead>
+              <tr>
+                <th>ID</th><th>Fecha</th><th>Cliente</th><th>Teléfono</th><th>Total</th><th>Método</th><th>Estado</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Detalle del pedido <span id="detalleTitulo">–</span></h3>
+        <div class="table-scroll">
+          <table class="table" id="tablaDetalle">
+            <thead>
+              <tr>
+                <th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Stats ============ -->
+    <section id="stats-area" class="admin-stats">
+      <div id="kpi-cards" class="kpi-grid"></div>
+
+      <div class="card">
+       <h3>Pedidos por día (últimos 14 días)</h3>
+        <div id="chart-pedidos-14d" class="bars"></div>
+      </div>
+
+      <div class="card">
+     <h3>Productos más vendidos (30 días)</h3>
+     <ol id="top-prod-30d" class="top-list"></ol>
+     </div>
+    </section>
+    <!-- ============ Reclamos ============ -->
+<section id="tab-reclamos" class="tab-panel" role="tabpanel">
+  <div class="panel">
+    <div class="panel-head row">
+      <h3>Reclamos</h3>
+      <div class="row gap">
+        <select id="recEstadoFiltro">
+          <option value="">Todos</option>
+          <option value="recibido">recibido</option>
+          <option value="en_proceso">en_proceso</option>
+          <option value="resuelto">resuelto</option>
+          <option value="rechazado">rechazado</option>
+        </select>
+        <button id="btnRefrescarReclamos" class="btn btn-ghost">Refrescar</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="table" id="tablaReclamos">
+        <thead>
+          <tr>
+            <th>ID</th><th>Fecha</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Tipo</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Detalle</h3>
+    <pre id="reclamoDetalle" style="white-space:pre-wrap"></pre>
+  </div>
+</section>
+
+  </main>
+  <script type="module" src="js/admin-stats.js"></script>
+ <script type="module" src="js/guards/require-admin.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
